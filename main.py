@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+"""Print the joke entry stored in output/entry.txt together with its length.
+
+The entry file can be overridden with --file. Exits with status 1 when the entry
+exceeds 200 characters or when the file cannot be found.
+"""
 import argparse
 import pathlib
 import sys
@@ -20,7 +25,12 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    line = args.file.read_text(encoding="utf-8").strip()
+    try:
+        line = args.file.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        print(f"file entry tidak ditemukan: {args.file}", file=sys.stderr)
+        print("tentukan path lain dengan --file atau buat file tersebut.", file=sys.stderr)
+        return 1
 
     print(f"{len(line)} chars")
     if len(line) > MAX_LEN:
