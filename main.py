@@ -1,12 +1,35 @@
 #!/usr/bin/env python3
+import argparse
 import pathlib
 import sys
 
-entry = pathlib.Path(__file__).parent / "output" / "entry.txt"
-line = entry.read_text(encoding="utf-8").strip()
+DEFAULT_ENTRY = pathlib.Path(__file__).parent / "output" / "entry.txt"
+MAX_LEN = 200
 
-print(f"{len(line)} chars")
-if len(line) > 200:
-    sys.exit("entry terlalu panjang")
 
-print(line)
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Print the joke entry and its length.")
+    parser.add_argument(
+        "--file",
+        type=pathlib.Path,
+        default=DEFAULT_ENTRY,
+        help="path to the entry file (default: output/entry.txt)",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    line = args.file.read_text(encoding="utf-8").strip()
+
+    print(f"{len(line)} chars")
+    if len(line) > MAX_LEN:
+        print(f"entry terlalu panjang (batas {MAX_LEN} karakter)", file=sys.stderr)
+        return 1
+
+    print(line)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
