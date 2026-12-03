@@ -5,11 +5,28 @@ The entry file can be overridden with --file. Exits with status 1 when the entry
 exceeds 200 characters or when the file cannot be found.
 """
 import argparse
+import os
 import pathlib
 import sys
 
 DEFAULT_ENTRY = pathlib.Path(__file__).parent / "output" / "entry.txt"
 MAX_LEN = 200
+
+
+def output_dir():
+    """Resolve the directory entry.txt is written to, creating it if needed.
+
+    Uses MAKEFUN_OUTPUT_DIR when set, otherwise /output. Falls back to the
+    repository's output/ directory when the directory cannot be created.
+    """
+    raw = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    target = pathlib.Path(raw) if raw else pathlib.Path("/output")
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        target = pathlib.Path(__file__).parent / "output"
+        target.mkdir(parents=True, exist_ok=True)
+    return target
 
 
 def parse_args(argv=None):
@@ -30,6 +47,13 @@ def main(argv=None):
     except FileNotFoundError:
         print(f"file entry tidak ditemukan: {args.file}", file=sys.stderr)
         print("tentukan path lain dengan --file atau buat file tersebut.", file=sys.stderr)
+        return 1
+
+    target = output_dir()
+    try:
+        (target / "entry.txt").write_text(line + "\n", encoding="utf-8")
+    except OSError as exc:
+        print(f"gagal menulis entry ke {target}: {exc}", file=sys.stderr)
         return 1
 
     print(f"{len(line)} chars")

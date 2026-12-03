@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).parent
@@ -37,6 +39,31 @@ class TestMain(unittest.TestCase):
             MAX_LEN,
             msg=f"output/entry.txt {length} karakter, melebihi batas {MAX_LEN}",
         )
+
+    def test_writes_entry_to_output_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, MAKEFUN_OUTPUT_DIR=tmp)
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "main.py")],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+            self.assertEqual(
+                result.returncode,
+                0,
+                msg=f"main.py gagal (exit {result.returncode}): {result.stderr.strip()}",
+            )
+            written = pathlib.Path(tmp) / "entry.txt"
+            self.assertTrue(
+                written.is_file(),
+                msg=f"entry.txt tidak dibuat di {tmp}: {sorted(os.listdir(tmp))}",
+            )
+            self.assertEqual(
+                written.read_text(encoding="utf-8").strip(),
+                ENTRY.read_text(encoding="utf-8").strip(),
+            )
 
 
 if __name__ == "__main__":
