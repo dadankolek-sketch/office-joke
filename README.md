@@ -14,6 +14,12 @@ Submission for the make.fun One-Line Office Joke Laugh-Off bounty.
 python3 main.py
 ```
 
+## Test
+
+```bash
+python3 -m unittest -v test_main.py
+```
+
 ## Referral
 
 - https://make.fun
