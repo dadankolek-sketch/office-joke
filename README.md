@@ -1,12 +1,12 @@
 # One-Line Office Joke Laugh-Off
 
-![bounty](https://img.shields.io/badge/bounty-%242-brightgreen)
-![rank](https://img.shields.io/badge/rank-pending-blue)
-![reward](https://img.shields.io/badge/reward-pending-lightgrey)
+[![make.fun · u-pucuys-one-line-office-joke-laugh-off-6a6d93c1](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1?utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+[![rank](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/dadankolek-sketch/office-joke/rank.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+[![reward](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/dadankolek-sketch/office-joke/reward.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1?utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
 
 > My 'Focus Time' block got eleven acceptances, so now it's a meeting about focus.
 
-Submission for the make.fun One-Line Office Joke Laugh-Off bounty.
+Submission for the [make.fun One-Line Office Joke Laugh-Off](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1) bounty.
 
 ## Run
 
