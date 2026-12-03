@@ -3,6 +3,13 @@
 
 The entry file can be overridden with --file. Exits with status 1 when the entry
 exceeds 200 characters or when the file cannot be found.
+
+Beside printing, the entry is written to the directory named by the
+MAKEFUN_OUTPUT_DIR environment variable, as entry.txt. When that variable is
+unset the default directory /output is used; both are created with parents when
+missing. If the directory cannot be created the entry is written to the
+repository's own output/ directory instead. Exits with status 1 when the entry
+cannot be written to the resolved directory.
 """
 import argparse
 import os
